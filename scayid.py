@@ -21,7 +21,7 @@ import time
 console = Console()
 version = '0.0.1'
 
-BANNER = """
+BANNER = r"""
 [bold green]
                _,.---.---.---.--.._ 
             _.-' `--.`---.`---'-. _,`--.._
@@ -108,16 +108,22 @@ def main():
     if args.simple:
         bannerfunction()
         person = Person(target_gender=args.gender, nationality=args.nationality)
-        _scayid_full_output(person, args.format)
+        if args.profession:
+            person.occupation = args.profession
+        _scayid_full_output(person, args.format, generate_picture=False)
         return
     if args.simplewithpic:
         bannerfunction()
         person = Person(target_gender=args.gender, nationality=args.nationality)
-        _scayid_full_output(person, args.format)
+        if args.profession:
+            person.occupation = args.profession
+        _scayid_full_output(person, args.format, generate_picture=True)
         return
     if args.profession:
         bannerfunction()
-        # simplewithprofession(args.profession, nationality=args.nationality, output_format=args.format) # This line was removed
+        person = Person(target_gender=args.gender, nationality=args.nationality)
+        person.occupation = args.profession
+        _scayid_full_output(person, args.format, generate_picture=False)
         return
     if args.bannerfunction:
         bannerfunction()

@@ -6,22 +6,24 @@
 # =============================
 
 # Core Python libraries
-requests==2.25.1
-numpy==1.23.4
-opencv_python==4.6.0.66
-beautifulsoup4==4.11.1
-chardet==4.0.0
-idna==2.10
-urllib3==1.26.20
+requests>=2.31.0
+beautifulsoup4>=4.12.0
 
 # Gender detection
-gender_guesser==0.4.0
+gender-guesser>=0.4.0
 
 # Modern CLI and output
-rich
+rich>=13.0.0
 
-# Web automation (for social media features)
-webdriver-manager
+# QR code generation (Pillow is a dependency of qrcode)
+qrcode[pil]>=7.4.2
+Pillow>=10.0.0
 
-# QR code generation
-qrcode
+# Optional: Web automation (for social media features)
+# Uncomment if you plan to use social media features
+# selenium>=4.15.0
+# webdriver-manager>=4.0.0
+
+# Optional: Computer vision (for advanced features)
+# opencv-python>=4.8.0
+# numpy>=1.24.0

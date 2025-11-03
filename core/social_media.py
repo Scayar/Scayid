@@ -3,46 +3,65 @@
 # Author: Scayar
 # All rights reserved © Scayar
 # Website: scayar.com | Telegram: @im_scayar | Email: Scayar.exe@gmail.com | BuyMeACoffee: buymeacoffee.com/scayar
-#!/usr/bin/python3
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from webdriver_manager.chrome import ChromeDriverManager
-from core.colours import *
-import time
+#!/usr/bin/env python3
+"""
+Social Media Deployment Module
+Note: This is an experimental feature and requires Selenium setup.
+For legal and ethical use only - educational, research, and red teaming purposes.
+"""
 
-# TODO: Consider using the 'rich' library for more advanced color and style output in Scayid.
+from rich.console import Console
+from rich.panel import Panel
+from core.colours import *
+
+console = Console()
 
 def create_social_accounts(person_data):
-    # Initialize Selenium WebDriver (Chrome)
-    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
+    """
+    Create social media accounts for a generated identity.
+    
+    WARNING: This is an experimental feature that requires:
+    1. Selenium and Chrome/Chromium installed
+    2. Proper ethical and legal authorization
+    3. Understanding of platform terms of service
+    
+    This feature is provided for educational and red teaming purposes only.
+    """
+    console.print(Panel(
+        "[bold yellow]⚠ EXPERIMENTAL FEATURE ⚠[/bold yellow]\n\n"
+        "Social media account creation requires:\n"
+        "• Selenium WebDriver setup\n"
+        "• Chrome/Chromium browser\n"
+        "• Legal authorization for testing\n"
+        "• Platform ToS compliance\n\n"
+        "[bold red]This feature is currently under development.[/bold red]\n"
+        "Manual account creation is recommended for now.",
+        title="[bold red]Social Media Deployment[/bold red]",
+        style="bold yellow"
+    ))
     
     try:
-        # Example: Create a Facebook account (simplified)
-        print(f"{info} Creating Facebook account for {person_data['name']}...")
-        driver.get("https://www.facebook.com/r.php")
-        time.sleep(2)  # Wait for page load
-
-        # Fill in form (example fields; adjust selectors as needed)
-        driver.find_element_by_name("firstname").send_keys(person_data['name'].split()[0])
-        driver.find_element_by_name("lastname").send_keys(person_data['name'].split()[-1])
-        driver.find_element_by_name("reg_email__").send_keys(person_data['email'])
-        driver.find_element_by_name("reg_passwd__").send_keys("SecurePass123!")
-        driver.find_element_by_name("birthday_day").send_keys(person_data['birthday'].split('/')[0])
-        driver.find_element_by_name("birthday_month").send_keys(person_data['birthday'].split('/')[1])
-        driver.find_element_by_name("birthday_year").send_keys(person_data['birthday'].split('/')[2])
-        driver.find_element_by_css_selector(f"input[value='{person_data['gender'].lower()[0]}']").click()
-        driver.find_element_by_name("websubmit").click()
+        # Check if Selenium is available
+        try:
+            from selenium import webdriver
+            from selenium.webdriver.chrome.service import Service
+            from webdriver_manager.chrome import ChromeDriverManager
+        except ImportError:
+            console.print("[bold red]Selenium is not installed. Install it with: pip install selenium webdriver-manager[/bold red]")
+            return False
         
-        time.sleep(5)  # Wait for submission
-        print(f"{good} Facebook account created for {person_data['name']}")
-
-        # Placeholder for Instagram, TikTok (similar logic)
-        print(f"{info} Instagram and TikTok account creation TBD...")
-
+        console.print(f"[bold cyan]Preparing social media deployment for: {person_data.get('name', 'Unknown')}[/bold cyan]")
+        console.print("[bold yellow]Note: Actual implementation requires careful consideration of platform policies.[/bold yellow]")
+        
+        # Placeholder implementation - actual implementation should be done carefully
+        console.print("[bold magenta]Feature implementation coming soon...[/bold magenta]")
+        console.print("[bold bright_black]Tip: For now, manually create accounts using the generated identity data.[/bold bright_black]")
+        
+        return False
+        
     except Exception as e:
-        print(f"{bad} Failed to create social media accounts: {e}")
-    finally:
-        driver.quit()
+        console.print(f"[bold red]Error: {e}[/bold red]")
+        return False
 
 if __name__ == "__main__":
     # Test data

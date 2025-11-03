@@ -411,12 +411,44 @@ def save_data(person, output_format, filename):
             writer.writeheader()
             writer.writerow(data_dict)
 
-def save_html_profile(person, filename):
+def generate_profile_picture(person, filename):
+    """Generate or download a profile picture for the person"""
+    import requests
+    import os
+    from rich.console import Console
+    console = Console()
+    
+    try:
+        # Try to get a random avatar based on gender
+        gender_param = "male" if person.detected_gender and "male" in str(person.detected_gender).lower() else "female"
+        
+        # Use DiceBear API for generating avatars (free, no API key needed)
+        style = "adventurer"  # Professional looking style
+        seed = person.name.replace(" ", "")[:20]  # Use name as seed for consistency
+        
+        url = f"https://api.dicebear.com/7.x/{style}/png?seed={seed}&size=400&backgroundColor=b6e3f4,c0aede,d1d4f9"
+        
+        response = requests.get(url, timeout=10)
+        if response.status_code == 200:
+            pic_path = f"{filename}_profile.png"
+            with open(pic_path, 'wb') as f:
+                f.write(response.content)
+            console.print(f"[bold white on green]✔ Profile picture saved: ./{pic_path}[/bold white on green]")
+            return pic_path
+        else:
+            console.print(f"[bold yellow]Warning: Could not download profile picture[/bold yellow]")
+            return None
+    except Exception as e:
+        console.print(f"[bold yellow]Warning: Profile picture generation failed: {e}[/bold yellow]")
+        return None
+
+def save_html_profile(person, filename, profile_pic_path=None):
     data = person.to_dict()
     def safe(val):
         return val if val and str(val).strip().lower() != 'none' else '—'
     qr_img = f"{filename}_qr.png"
     vcf_file = f"{filename}.vcf"
+    profile_pic = f"{filename}_profile.png" if profile_pic_path else None
     sections = [
         ("Personal Info", [
             ("Name", "name"), ("Gender", "detected_gender"), ("Birthday", "birthday"), ("Zodiac", "zodiac"),
@@ -511,6 +543,7 @@ def save_html_profile(person, filename):
         </div>
         <div class="identity-card">
             <div class="identity-main">
+                {'<img src="' + profile_pic + '" alt="Profile Picture" class="qr-img" style="border-radius: 50%; object-fit: cover; width: 110px; height: 110px; margin-right: 1em;" />' if profile_pic else ''}
                 <img src="{qr_img}" alt="QR Code" class="qr-img" />
                 <div class="identity-info">
                     <div><span class="identity-label">Name:</span> <span class="identity-value">{safe(data['name'])}</span></div>
@@ -555,7 +588,7 @@ def save_qr_code(vcard, filename):
     img = qrcode.make(vcard)
     img.save(f"{filename}_qr.png")
 
-def _scayid_full_output(person, output_format):
+def _scayid_full_output(person, output_format, generate_picture=False):
     from rich.console import Console
     from rich.panel import Panel
     from rich.table import Table
@@ -608,13 +641,24 @@ def _scayid_full_output(person, output_format):
         console.print(f"[bold red]Failed to create directory {person.name}: {e}[/bold red]")
         sys.exit(1)
     os.chdir(person.name)
+    profile_pic_path = None
+    if generate_picture:
+        with Progress() as progress:
+            task3 = progress.add_task("[cyan]Generating profile picture...", total=20)
+            for _ in range(20):
+                import time; time.sleep(0.02)
+                progress.update(task3, advance=1)
+        profile_pic_path = generate_profile_picture(person, person.name)
+    
     save_data(person, output_format, person.name)
-    save_html_profile(person, person.name)
+    save_html_profile(person, person.name, profile_pic_path)
     vcard = save_vcard(person, person.name)
     save_qr_code(vcard, person.name)
     console.print(f"[bold white on green]✔ VCF (vCard) saved: ./{person.name}.vcf[/bold white on green]")
     console.print(f"[bold white on green]✔ QR code saved: ./{person.name}_qr.png[/bold white on green]")
     console.print(f"[bold white on green]✔ HTML profile: ./{person.name}.html[/bold white on green]")
+    if profile_pic_path:
+        console.print(f"[bold white on green]✔ Profile picture saved: ./{person.name}_profile.png[/bold white on green]")
     console.print("[bold bright_black]Tip:[/bold bright_black] Use -s to deploy a social media presence for this identity.")
     sys.exit(0)
 
