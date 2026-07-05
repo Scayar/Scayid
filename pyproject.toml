@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scayid"
+version = "2.0.0"
+description = "Next-generation identity generator with coherence engine and multi-format export"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+authors = [{ name = "Scayar", email = "Scayar.exe@gmail.com" }]
+keywords = ["identity", "faker", "osint", "red-team", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "faker>=24.0.0",
+    "rich>=13.0.0",
+    "typer>=0.12.0",
+    "jinja2>=3.1.0",
+    "qrcode[pil]>=7.4.2",
+    "Pillow>=10.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "gender-guesser>=0.4.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+    "types-requests>=2.31.0",
+]
+
+[project.scripts]
+scayid = "scayid.cli.app:main"
+
+[project.urls]
+Homepage = "https://scayar.com"
+Repository = "https://github.com/Scayar/scayid"
+Documentation = "https://github.com/Scayar/scayid#readme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scayid*"]
+
+[tool.setuptools.package-data]
+scayid = ["../templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["scayid"]
+omit = ["tests/*"]

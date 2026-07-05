@@ -35,10 +35,12 @@ env/
 *~
 .DS_Store
 
-# Generated profiles (user data)
-# Ignore all generated profile directories
-/*/
-!docs/
+# Generated output
+output/
+*.vcf
+*_qr.png
+*_profile.png
+*_profile/
 
 # Jupyter Notebook
 .ipynb_checkpoints
